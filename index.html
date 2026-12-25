@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1535">
+  <title>Mehfooz | Safer Streets Karachi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mehfooz home">
+      <span class="brand-icon"><i class="fa-solid fa-shield-halved"></i></span>
+      <span><b>Mehfooz</b><small>SAFER STREETS · KARACHI</small></span>
+    </a>
+    <div class="header-right">
+      <div class="clock-box"><span class="live-dot"></span><div><b id="clock">--:--:--</b><small id="date">Loading date</small></div></div>
+      <button class="gps-pill" id="gpsRefreshBtn"><i class="fa-solid fa-location-crosshairs"></i><span id="gpsStatusText">Get location</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"><i class="fa-solid fa-bolt"></i> SAFETY IN ONE TAP</span>
+        <h1>Help is closer<br><em>than you think.</em></h1>
+        <p>Send your location to trusted people, find nearby help and report unsafe streets around you.</p>
+        <div class="hero-actions">
+          <button class="btn btn-red" id="heroSosBtn"><i class="fa-solid fa-tower-broadcast"></i> Emergency SOS</button>
+          <button class="btn btn-glass" id="heroLocateBtn"><i class="fa-solid fa-location-dot"></i> Find my location</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="halo halo-a"></div><div class="halo halo-b"></div>
+        <div class="hero-shield"><i class="fa-solid fa-check"></i></div>
+        <span class="star star-a">✦</span><span class="star star-b">✧</span>
+        <div class="visual-caption">STAY ALERT · STAY SAFE</div>
+      </div>
+      <div class="hero-bottom-glow"></div>
+    </section>
+
+    <section class="status-row">
+      <div class="status-item"><span class="status-icon blue"><i class="fa-solid fa-location-dot"></i></span><div><small>YOUR LOCATION</small><b id="locationSummary">Not shared yet</b></div></div>
+      <div class="status-item"><span class="status-icon green"><i class="fa-solid fa-shield-heart"></i></span><div><small>SAFETY STATUS</small><b>Ready when you are</b></div></div>
+      <div class="status-item"><span class="status-icon yellow"><i class="fa-regular fa-clock"></i></span><div><small>PAKISTAN TIME</small><b id="miniClock">--:--</b></div></div>
+    </section>
+
+    <section class="section-head">
+      <div><span class="eyebrow dark">QUICK ACCESS</span><h2>What do you need?</h2></div>
+      <p>Choose an action to get started.</p>
+    </section>
+
+    <section class="quick-grid">
+      <button class="quick-card" id="quickSos"><span class="quick-icon red"><i class="fa-solid fa-bell"></i></span><b>Emergency SOS</b><small>Prepare an alert with your location.</small><span class="card-link">Send SOS <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+      <button class="quick-card" id="quickHospitals"><span class="quick-icon blue"><i class="fa-solid fa-hospital"></i></span><b>Nearby hospitals</b><small>Look for medical help around you.</small><span class="card-link">Find hospitals <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+      <button class="quick-card" id="quickPolice"><span class="quick-icon yellow"><i class="fa-solid fa-building-shield"></i></span><b>Police & rescue</b><small>Find nearby emergency services.</small><span class="card-link">Find services <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+      <button class="quick-card" id="quickHazard"><span class="quick-icon green"><i class="fa-solid fa-triangle-exclamation"></i></span><b>Report unsafe spot</b><small>Mark a road hazard for others.</small><span class="card-link">Report a spot <i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+    </section>
+
+    <section class="section-head map-head">
+      <div><span class="eyebrow dark">LIVE AREA VIEW</span><h2>Karachi safety map</h2></div>
+      <div class="map-legend"><span><i class="legend-dot me"></i>You</span><span><i class="legend-dot help"></i>Help</span><span><i class="legend-dot hazard"></i>Hazards</span></div>
+    </section>
+    <section class="map-card">
+      <div class="map-toolbar">
+        <span id="mapMessage"><i class="fa-solid fa-circle-info"></i> Allow location access to centre the map on you.</span>
+        <button class="small-btn" id="mapLocateBtn"><i class="fa-solid fa-crosshairs"></i> Locate me</button>
+      </div>
+      <div id="map" aria-label="Interactive map of Karachi"></div>
+      <div class="map-foot">Map data © OpenStreetMap contributors. Nearby places are sourced from OpenStreetMap and may not include every service.</div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><span class="eyebrow dark">YOUR SAFETY NETWORK</span><h2>Trusted contacts</h2></div><span class="panel-icon"><i class="fa-solid fa-user-shield"></i></span></div>
+        <p class="muted">Save people you trust. Mehfooz prepares a message for you to review and send.</p>
+        <form id="contactForm" class="contact-form">
+          <input id="contactName" type="text" placeholder="Contact name" maxlength="35" required>
+          <input id="contactPhone" type="tel" placeholder="Phone e.g. +923001234567" required>
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add contact</button>
+        </form>
+        <div id="contactsList" class="contacts-list"></div>
+        <p class="fine-print">Contacts are stored only in this browser on this device.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading"><div><span class="eyebrow dark">QUICK DIAL</span><h2>Emergency numbers</h2></div><span class="panel-icon"><i class="fa-solid fa-phone-volume"></i></span></div>
+        <p class="muted">Tap a number to call. Confirm local service availability.</p>
+        <a class="dial-row" href="tel:15"><span><b>Police</b><small>Pakistan police helpline</small></span><strong>15 <i class="fa-solid fa-arrow-up-right-from-square"></i></strong></a>
+        <a class="dial-row" href="tel:1122"><span><b>Rescue service</b><small>Emergency response</small></span><strong>1122 <i class="fa-solid fa-arrow-up-right-from-square"></i></strong></a>
+        <a class="dial-row" href="tel:115"><span><b>Edhi</b><small>Emergency assistance</small></span><strong>115 <i class="fa-solid fa-arrow-up-right-from-square"></i></strong></a>
+        <p class="fine-print">If a number does not connect, contact the appropriate local emergency service.</p>
+      </article>
+    </section>
+
+    <section class="section-head reports-head">
+      <div><span class="eyebrow dark">COMMUNITY SAFETY</span><h2>Recent hazard reports</h2></div>
+      <button class="btn btn-warning" id="reportHazardBtn"><i class="fa-solid fa-plus"></i> Report unsafe spot</button>
+    </section>
+    <section id="hazardsList" class="hazard-list"></section>
+
+    <section class="voice-panel">
+      <div class="voice-copy"><span class="eyebrow">BONUS FEATURE</span><h2>Turn a voice note into a clear help message.</h2><p>Speak or type a short note in English or Roman Urdu. Mehfooz will organize it into a clear message you can review.</p></div>
+      <div class="voice-tools">
+        <button class="btn btn-glass" id="recordBtn"><i class="fa-solid fa-microphone"></i> Start voice input</button>
+        <textarea id="voiceInput" rows="3" placeholder="Example: Meri gari Gulshan Chowrangi par band ho gayi hai, please help..."></textarea>
+        <button class="btn btn-primary" id="formatVoiceBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Make clear message</button>
+        <div id="voiceOutput" class="voice-output" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-icon"><i class="fa-solid fa-shield-halved"></i></span><span><b>Mehfooz</b><small>SAFER STREETS</small></span></a><span>Stay aware. Look out for each other.</span></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="sosModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close="sosModal" aria-label="Close">×</button>
+      <span class="eyebrow dark">EMERGENCY MESSAGE</span><h2>Review before sharing</h2>
+      <p class="muted">Mehfooz does not silently contact anyone. Choose how you want to share this message.</p>
+      <textarea id="sosMessage" rows="4" readonly></textarea>
+      <div id="sosShareLinks" class="share-links"></div>
+      <button class="btn btn-outline full" id="copySosBtn"><i class="fa-regular fa-copy"></i> Copy message</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="hazardModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close="hazardModal" aria-label="Close">×</button>
+      <span class="eyebrow dark">COMMUNITY REPORT</span><h2>Report an unsafe spot</h2>
+      <p class="muted">Select the issue, then choose its location on the map. Reports are saved in this browser only.</p>
+      <label for="hazardType">Type of hazard</label>
+      <select id="hazardType">
+        <option>Open manhole</option><option>Broken streetlight</option><option>Flooded / damaged road</option><option>Other hazard</option>
+      </select>
+      <label for="hazardNote">Short note (optional)</label>
+      <textarea id="hazardNote" rows="2" maxlength="120" placeholder="Add a short description"></textarea>
+      <button class="btn btn-warning full" id="chooseHazardLocation"><i class="fa-solid fa-map-pin"></i> Choose location on map</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
